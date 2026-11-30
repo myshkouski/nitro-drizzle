@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
+import type { Connector } from "./test-cases";
+import type { StartedTestContainer } from "testcontainers";
 
 export type Listener = {
   url: string | URL;
@@ -101,4 +103,33 @@ export function setupNitroTest(options: SetupNitroTestOptions) {
       content: "Thanks for the comment!",
     });
   });
+}
+
+export interface TestDbContainer {
+  readonly config: () => any;
+}
+
+export interface SetupDbContainerOptions {
+  readonly connector?: Connector;
+}
+
+export function setupDbContainer({ connector }: SetupDbContainerOptions): TestDbContainer {
+  let container: StartedTestContainer | null;
+  let runtimeDriverConfig: any | undefined;
+
+  beforeAll(async () => {
+    if (connector) {
+      const db = await connector();
+      container = db.container;
+      runtimeDriverConfig = db.config;
+    }
+  }, 120_000);
+
+  afterAll(async () => {
+    await container?.stop();
+  });
+
+  return {
+    config: () => runtimeDriverConfig,
+  };
 }

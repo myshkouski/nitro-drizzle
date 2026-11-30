@@ -420,6 +420,15 @@ importers:
 
   fixtures/sample-data: {}
 
+  tests/e2e/nitro:
+    dependencies:
+      nitro:
+        specifier: 'catalog:'
+        version: 3.0.261103-rc
+      nitro-drizzle:
+        specifier: workspace:^
+        version: link:../../..
+
   tests/e2e/nitro-legacy:
     dependencies:
       nitro-drizzle:

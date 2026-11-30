@@ -3,11 +3,13 @@ import { MySqlContainer } from "@testcontainers/mysql";
 import type { ConfigOf } from "nitro-drizzle/runtime";
 import type { StartedTestContainer } from "testcontainers";
 
+export type Connector = () => Promise<{ container: StartedTestContainer; config: object }>;
+
 export type TestCase = {
   driver: "postgresql" | "mysql" | "pglite" | "sqlite" | "d1";
   preset?: "cloudflare-module" | "node-listener";
   meta?: Record<string, any>;
-  connector?: () => Promise<{ container: StartedTestContainer; config: object }>;
+  connector?: Connector;
 };
 
 export const testCases: TestCase[] = [

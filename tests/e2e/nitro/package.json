@@ -1,0 +1,12 @@
+{
+  "name": "@nitro-drizzle/tests-e2e-nitro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nitro build"
+  },
+  "dependencies": {
+    "nitro": "catalog:",
+    "nitro-drizzle": "workspace:^"
+  }
+}
