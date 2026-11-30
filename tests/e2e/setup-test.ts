@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { hash } from "ohash";
 import type { StartedTestContainer } from "testcontainers";
 import { buildNitro } from "./nitro";
-import { testCases, type Connector } from "./test-cases";
+import { useTestCases, type Connector } from "./test-cases";
 
 export type Listener = {
   url: string | URL;
@@ -138,14 +138,15 @@ export function setupDbContainer({ connector }: SetupDbContainerOptions): TestDb
 export type RunNitroTestsOptions = {
   name: string;
   dir: string;
-  legacy?: boolean;
+  legacy: boolean;
   skip?: boolean;
 };
 
 export function runNitroTests(options: RunNitroTestsOptions) {
-  const { name, dir, legacy = false, skip } = options;
+  const { name, dir, legacy, skip } = options;
 
   describe(name, { skip }, () => {
+    const testCases = useTestCases();
     describe.each(testCases)("driver: $driver", (testCase) => {
       const { driver, preset, connector, meta } = testCase;
       const testDbContainer = setupDbContainer({ connector });
