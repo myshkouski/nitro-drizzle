@@ -389,6 +389,9 @@ importers:
       typescript:
         specifier: latest
         version: 7.0.2
+      wrangler:
+        specifier: 'catalog:'
+        version: 4.169.1(@cloudflare/workers-types@5.20261129.1)(@types/node@26.6.11)(vitest@4.1.12)
 
   fixtures/blog-api-legacy:
     dependencies:
