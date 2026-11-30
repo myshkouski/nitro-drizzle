@@ -2,7 +2,7 @@ import { defineConfig } from "nitro";
 import { resolve } from "pathe";
 
 const defaultDatasourceRuntimeOptions = {
-  driver: "sqlite",
+  driver: "",
   postgresql: {
     url: "",
   },
@@ -11,9 +11,6 @@ const defaultDatasourceRuntimeOptions = {
   },
   sqlite: {
     url: ":memory:",
-  },
-  d1: {
-    binding: "content",
   },
   mysql: {
     url: "",
@@ -32,9 +29,15 @@ export default defineConfig({
     drizzle: {
       content: {
         ...defaultDatasourceRuntimeOptions,
+        d1: {
+          binding: "content",
+        },
       },
       users: {
         ...defaultDatasourceRuntimeOptions,
+        d1: {
+          binding: "users",
+        },
       },
       // @ts-expect-error
       unknown: {},
@@ -55,5 +58,33 @@ export default defineConfig({
     },
     // @ts-expect-error
     unknownModuleOptions: {},
+  },
+  cloudflare: {
+    deployConfig: true,
+    nodeCompat: true,
+    wrangler: {
+      // durable_objects: {
+      //   bindings: [
+      //     {
+      //       name: "server",
+      //       class_name: "$DurableObject",
+      //     },
+      //   ],
+      // },
+      vars: {
+        NITRO_DRIZZLE_CONTENT_DRIVER: "d1",
+        NITRO_DRIZZLE_USERS_DRIVER: "d1",
+      },
+      d1_databases: [
+        {
+          database_name: "content",
+          binding: "content",
+        },
+        {
+          database_name: "users",
+          binding: "users",
+        },
+      ],
+    },
   },
 });
