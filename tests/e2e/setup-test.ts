@@ -25,7 +25,7 @@ export function setupNitroTest(options: SetupNitroTestOptions) {
     await listener?.close();
   });
 
-  it("should be healthy", async () => {
+  it("should be healthy", { timeout: 30_000 }, async () => {
     const url = new URL("/api/v1/health", listener.url);
     await expect
       .poll(
@@ -34,7 +34,6 @@ export function setupNitroTest(options: SetupNitroTestOptions) {
           return res.status;
         },
         {
-          timeout: 30_000,
           interval: 1_000,
         },
       )
