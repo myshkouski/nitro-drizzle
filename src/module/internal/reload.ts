@@ -1,4 +1,4 @@
-import type { Nitro as NitroV1 } from "nitropack/core";
+import type { Nitro as LegacyNitro } from "nitropack/core";
 import type { Nitro } from "nitro/types";
 import type { Plugin } from "rollup";
 import { pkgName } from "nitro-drizzle/meta";
@@ -13,7 +13,7 @@ export type ReloadPluginOptions = Pick<ContextOptions, "baseDir">;
  * @param options - Reload plugin options
  * @returns A Rollup plugin
  */
-export function reloadPlugin(nitro: Nitro | NitroV1, options: ReloadPluginOptions): Plugin {
+export function reloadPlugin(nitro: Nitro | LegacyNitro, options: ReloadPluginOptions): Plugin {
   return {
     name: `${pkgName}:rollup:watch`,
 
@@ -23,6 +23,7 @@ export function reloadPlugin(nitro: Nitro | NitroV1, options: ReloadPluginOption
 
     async watchChange(id) {
       if (id.startsWith(options.baseDir)) {
+        // @ts-expect-error
         await nitro.hooks.callHook("restart");
       }
     },

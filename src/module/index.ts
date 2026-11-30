@@ -1,5 +1,6 @@
 import type { NitroModule as LegacyNitroModule } from "nitropack/types";
 import type { NitroModule } from "nitro/types";
+import type { ConsolaInstance } from "consola";
 import { defu } from "defu";
 import { resolve } from "pathe";
 import { resolveAlias } from "pathe/utils";
@@ -16,7 +17,7 @@ import { pkgName } from "nitro-drizzle/meta";
 import { updateServerAssets } from "./utils/assets";
 import { addInlineExternals, addNoExternals } from "./utils/externals";
 
-import { addAugmentations, addDeclarations } from "./internal/types";
+import { extendNitroTsConfig } from "./internal/types";
 import { createResolver } from "./internal/resolver";
 import { reloadPlugin } from "./internal/reload";
 import { addPlugin } from "./internal/rollup";
@@ -97,7 +98,7 @@ export function defineModuleConfig(options?: ModuleOptions): ModuleConfig {
 const module: LegacyNitroModule & NitroModule = {
   name: pkgName,
   async setup(nitro) {
-    const logger = nitro.logger.withTag(pkgName);
+    const logger = nitro.logger.withTag(pkgName) as ConsolaInstance;
     const moduleConfig = defineModuleConfig(nitro.options.drizzle);
 
     const resolver = createResolver(nitro.options.rootDir, {
@@ -165,16 +166,26 @@ const module: LegacyNitroModule & NitroModule = {
         Object.assign(nitro.options.virtual, modules);
       },
 
-      declarations(declarations): MaybePromise<void> {
-        nitro.hooks.hook("types:extend", async (types) => {
-          await addAugmentations(nitro, types, {
-            ...declarations.shared,
-            ...declarations.runtime,
-            ...declarations.module,
-          });
+      async types(declarations): Promise<void> {
+        const virtual = {
+          ...declarations.virtual,
+        };
 
-          await addDeclarations(nitro, types, declarations.virtual);
-        });
+        const augmentations = {
+          ...declarations.shared,
+          ...declarations.runtime,
+          ...declarations.module,
+        };
+
+        if (isLegacy(nitro)) {
+          nitro.hooks.hook("types:extend", async (types) => {
+            const tsConfig = (types.tsConfig ||= {});
+            await extendNitroTsConfig(nitro, tsConfig, augmentations, virtual);
+          });
+        } else {
+          const tsConfig = (nitro.options.typescript.tsConfig ||= {});
+          await extendNitroTsConfig(nitro, tsConfig, augmentations, virtual);
+        }
       },
 
       assets(assets) {
@@ -192,21 +203,22 @@ const module: LegacyNitroModule & NitroModule = {
 
     const context = createContext(contextOptions);
 
-    // auto-imports
-    if (nitro.options.imports) {
-      nitro.options.imports.imports ||= [];
-
-      // TODO
-      // nitro.options.imports.imports.push({
-      //   name: 'useMigrations',
-      //   as: 'useDrizzleMigrations',
-      //   from: 'nitro-drizzle/runtime',
-      // })
+    if (isLegacy(nitro)) {
+      nitro.hooks.hook("rollup:before", async (nitro, config) => {
+        await addPlugin(config, reloadPlugin(nitro, { baseDir }));
+      });
+    } else {
+      nitro.hooks.hook("build:config", async (nitro, config) => {
+        if ("rollup" == config.builder) {
+          await addPlugin(config.rollup, reloadPlugin(nitro, { baseDir }));
+        } else {
+          // TODO: implement
+          logger.warn(
+            `Watching "${baseDir}" is not yet supported using "${config.builder}" builder.`,
+          );
+        }
+      });
     }
-
-    nitro.hooks.hook("rollup:before", async (nitro, config) => {
-      await addPlugin(config, reloadPlugin(nitro, { baseDir }));
-    });
 
     await context.init();
   },

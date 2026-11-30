@@ -1,10 +1,9 @@
 import type {
   Nitro as LegacyNitro,
   NitroOptions as LegacyNitroOptions,
-  NitroTypes as LegacyNitroTypes,
   VirtualModule,
 } from "nitropack/types";
-import type { Nitro, NitroOptions, NitroTypes } from "nitro/types";
+import type { Nitro, NitroOptions } from "nitro/types";
 import { dirname, join, resolve } from "pathe";
 import { relativeWithDot } from "./path";
 import { writeFile } from "./fs";
@@ -12,51 +11,69 @@ import type { VirtualModules } from "nitro-drizzle/shared";
 import { isLegacy } from "../utils/nitro";
 
 /**
+ * A TypeScript config object with the fields this module mutates.
+ *
+ * Compatible with both the legacy `nitro.types.tsConfig` shape and the
+ * Nitro v3 `nitro.options.typescript.tsConfig` (`Partial<TSConfig>`).
+ */
+export type NitroTsConfig = Exclude<
+  (NitroOptions | LegacyNitroOptions)["typescript"]["tsConfig"],
+  undefined
+>;
+
+export async function extendNitroTsConfig(
+  nitro: Nitro | LegacyNitro,
+  tsConfig: NitroTsConfig,
+  augmentations: VirtualModules<`${string}.d.ts`>,
+  declarations: Record<string, VirtualModules<`${string}.d.ts`>>,
+) {
+  await addAugmentations(nitro, tsConfig, augmentations);
+  await addDeclarations(nitro, tsConfig, declarations);
+}
+
+/**
  * Adds paths to the tsconfig include array.
- * @param nitroTypes - The Nitro types configuration
+ * @param tsConfig - The TypeScript config to augment
  * @param paths - The paths to add
  */
-export function addTsConfigInclude(nitroTypes: LegacyNitroTypes, paths: readonly string[]) {
-  nitroTypes.tsConfig ||= {};
-  nitroTypes.tsConfig.include ||= [];
-  nitroTypes.tsConfig.include.push(...paths);
+export function addTsConfigInclude(tsConfig: NitroTsConfig, paths: readonly string[]) {
+  tsConfig.include ||= [];
+  tsConfig.include.push(...paths);
 }
 
 /**
  * Writes type declaration files and adds them to the tsconfig include.
- * @param nitroOptions - The Nitro options
+ * @param nitro - The Nitro instance
+ * @param tsConfig - The TypeScript config to augment
  * @param augmentations - The virtual modules containing type declarations
  */
 export async function addAugmentations(
-  nitroOptions: Nitro | LegacyNitro,
-  nitroTypes: LegacyNitroTypes,
+  nitro: Nitro | LegacyNitro,
+  tsConfig: NitroTsConfig,
   augmentations: VirtualModules<`${string}.d.ts`>,
 ) {
-  const paths = await writeTypeFiles(nitroOptions, augmentations);
-  addTsConfigInclude(nitroTypes, paths);
+  const paths = await writeTypeFiles(nitro, augmentations);
+  addTsConfigInclude(tsConfig, paths);
 }
 
 /**
  * Adds type declaration path mappings to the tsconfig compiler options.
  * @param nitro - The Nitro instance
- * @param nitroTypes - The Nitro types configuration
+ * @param tsConfig - The TypeScript config to augment
  * @param declarations - The virtual modules to write as type declarations
  */
 export async function addDeclarations(
   nitro: Nitro | LegacyNitro,
-  nitroTypes: NitroTypes | LegacyNitroTypes,
+  tsConfig: NitroTsConfig,
   declarations: Record<string, VirtualModules<`${string}.d.ts`>>,
 ) {
-  nitroTypes.tsConfig ||= {};
-  nitroTypes.tsConfig.compilerOptions ||= {};
-  nitroTypes.tsConfig.compilerOptions.paths ||= {};
+  tsConfig.compilerOptions ||= {};
+  tsConfig.compilerOptions.paths ||= {};
 
   for (const alias in declarations) {
     const paths = await writeTypeFiles(nitro, declarations[alias]);
 
-    nitroTypes.tsConfig.compilerOptions.paths[alias] = paths.map((path) =>
-      path.replace(/\.d\.ts$/, ""),
-    );
+    tsConfig.compilerOptions.paths[alias] = paths.map((path) => path.replace(/\.d\.ts$/, ""));
   }
 }
 
@@ -67,7 +84,7 @@ function getTypesDir(nitroOptions: NitroOptions | LegacyNitroOptions) {
 function getTsConfigDir(nitro: Nitro | LegacyNitro) {
   const tsConfigPath = resolve(
     isLegacy(nitro) ? nitro.options.buildDir : getTypesDir(nitro.options),
-    nitro.options.typescript.tsconfigPath || "tsconfig.json",
+    (isLegacy(nitro) ? nitro.options.typescript.tsconfigPath : void 0) || "tsconfig.json",
   );
   const tsconfigDir = dirname(tsConfigPath);
   return tsconfigDir;

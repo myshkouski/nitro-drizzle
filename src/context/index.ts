@@ -65,7 +65,7 @@ class DefaultContext implements Context {
 
     await this.#options.virtualModules(virtualModules);
 
-    await this.#options.declarations({
+    await this.#options.types({
       shared: sharedTypes,
       module: moduleTypes,
       runtime: runtimeTypes,
@@ -444,7 +444,7 @@ export interface ContextOptions {
 
   plugins: ContextHook<[plugins: readonly string[]]>;
 
-  declarations: ContextHook<
+  types: ContextHook<
     [
       declarations: {
         shared: VirtualModules<`${string}.d.ts`>;
