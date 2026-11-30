@@ -1,20 +1,37 @@
 import { resolve } from "pathe";
-import { build, copyPublicAssets, createNitro, prepare, prerender } from "nitro/builder";
-import { pkgDir } from "nitro-drizzle/meta";
-import type { NitroConfig } from "nitro/types";
-import defu from "defu";
-import { createTestHarness } from "wrangler";
-import type { Listener } from "./setup-test";
 import { listen } from "listhen";
+import { pkgDir } from "nitro-drizzle/meta";
+import { createTestHarness } from "wrangler";
+import type { NitroConfig } from "nitro/types";
+import type { Listener } from "./setup-test";
+import { defu } from "defu";
+
+export type NitroVariant = "next" | "legacy";
+
+interface NitroRuntime {
+  createNitro(config: unknown): Promise<{
+    options: { output: { serverDir: string } };
+  }>;
+  prepare(nitro: unknown): Promise<void>;
+  copyPublicAssets(nitro: unknown): Promise<void>;
+  prerender(nitro: unknown): Promise<void>;
+  build(nitro: unknown): Promise<void>;
+}
 
 export async function buildNitro(
   dir: string,
   outDir: string,
   config?: Omit<NitroConfig, "rootDir" | "output">,
+  variant: NitroVariant = "next",
 ): Promise<Listener> {
   const rootDir = resolve(pkgDir, dir);
   const preset = config?.preset ?? "node-listener";
-  const nitro = await createNitro(
+
+  const nitro = (variant === "legacy"
+    ? await import("nitropack")
+    : await import("nitro/builder")) as unknown as NitroRuntime;
+
+  const instance = await nitro.createNitro(
     defu(
       {
         rootDir,
@@ -27,18 +44,16 @@ export async function buildNitro(
     ),
   );
 
-  await prepare(nitro);
-  await copyPublicAssets(nitro);
-  await prerender(nitro);
-  await build(nitro);
+  await nitro.prepare(instance);
+  await nitro.copyPublicAssets(instance);
+  await nitro.prerender(instance);
+  await nitro.build(instance);
 
-  const serverDir = nitro.options.output.serverDir;
+  const serverDir = instance.options.output.serverDir;
 
   if (preset.startsWith("cloudflare")) {
     const configPath = resolve(serverDir, "wrangler.json");
-    const harness = createTestHarness({
-      workers: [{ configPath }],
-    });
+    const harness = createTestHarness({ workers: [{ configPath }] });
     const listener = await harness.listen();
     return {
       url: listener.url,

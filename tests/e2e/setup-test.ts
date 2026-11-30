@@ -1,6 +1,8 @@
-import { afterAll, beforeAll, expect, it } from "vitest";
-import type { Connector } from "./test-cases";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { hash } from "ohash";
 import type { StartedTestContainer } from "testcontainers";
+import { buildNitro } from "./nitro";
+import { testCases, type Connector } from "./test-cases";
 
 export type Listener = {
   url: string | URL;
@@ -132,4 +134,63 @@ export function setupDbContainer({ connector }: SetupDbContainerOptions): TestDb
   return {
     config: () => runtimeDriverConfig,
   };
+}
+
+export type RunNitroTestsOptions = {
+  name: string;
+  dir: string;
+  legacy?: boolean;
+  skip?: boolean;
+};
+
+export function runNitroTests(options: RunNitroTestsOptions) {
+  const { name, dir, legacy = false, skip } = options;
+
+  describe(name, { skip }, () => {
+    describe.each(testCases)("driver: $driver", (testCase) => {
+      const { driver, preset, connector, meta } = testCase;
+      const testDbContainer = setupDbContainer({ connector });
+
+      setupNitroTest({
+        meta,
+        async createListener() {
+          const configHash = hash(testCase);
+          const driversToInclude = {
+            drivers: { [driver]: true },
+          };
+          const driverConfig = testDbContainer.config();
+          return await buildNitro(
+            dir,
+            `.output/test/${driver}-${configHash}`,
+            {
+              preset,
+              runtimeConfig: {
+                drizzle: {
+                  content: {
+                    driver,
+                    [driver]: driverConfig,
+                  },
+                  users: {
+                    driver,
+                    [driver]: driverConfig,
+                  },
+                },
+              },
+              drizzle: {
+                datasources: {
+                  content: {
+                    ...driversToInclude,
+                  },
+                  users: {
+                    ...driversToInclude,
+                  },
+                },
+              },
+            },
+            legacy ? "legacy" : "next",
+          );
+        },
+      });
+    });
+  });
 }
