@@ -47,15 +47,19 @@ export type NodePreset<TNitroRuntime extends NitroRuntime> = TNitroRuntime exten
   ? "node-listener"
   : "node-middleware";
 
+export type TestCaseDriver = "postgresql" | "mysql" | "pglite" | "sqlite" | "d1";
+
 export type TestCase<TNitroRuntime extends NitroRuntime> = {
-  driver: "postgresql" | "mysql" | "pglite" | "sqlite" | "d1";
+  driver: TestCaseDriver;
   preset?: "cloudflare-module" | NodePreset<TNitroRuntime>;
   meta?: Record<string, any>;
   connector?: Connector;
 };
 
-export function useTestCases<TNitroRuntime extends NitroRuntime>(): TestCase<TNitroRuntime>[] {
-  return [
+export function useTestCases<TNitroRuntime extends NitroRuntime>(options?: {
+  filter?: { driver?: readonly TestCaseDriver[] };
+}): readonly TestCase<TNitroRuntime>[] {
+  let testCases: readonly TestCase<TNitroRuntime>[] = [
     {
       driver: "sqlite",
       meta: {
@@ -113,4 +117,13 @@ export function useTestCases<TNitroRuntime extends NitroRuntime>(): TestCase<TNi
       },
     },
   ];
+
+  const filterByDriver = options?.filter?.driver;
+  if (filterByDriver) {
+    testCases = testCases.filter((testCase) => {
+      return filterByDriver.includes(testCase.driver);
+    });
+  }
+
+  return testCases;
 }
