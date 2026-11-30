@@ -21,13 +21,19 @@ export function setupNitroTest(options: SetupNitroTestOptions) {
     await listener?.close();
   });
 
-  it("should be healthy", { timeout: 30_000 }, async () => {
+  it("should be healthy", async () => {
     const url = new URL("/api/v1/health", listener.url);
     await expect
-      .poll(async () => {
-        const res = await fetch(url);
-        return res.status;
-      })
+      .poll(
+        async () => {
+          const res = await fetch(url);
+          return res.status;
+        },
+        {
+          timeout: 30_000,
+          interval: 1_000,
+        },
+      )
       .toBe(200);
   });
 
