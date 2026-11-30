@@ -25,7 +25,7 @@ export async function buildNitro(
   variant: NitroVariant = "next",
 ): Promise<Listener> {
   const rootDir = resolve(pkgDir, dir);
-  const preset = config?.preset ?? "node-listener";
+  const preset = config?.preset ?? (variant === "legacy" ? "node-listener" : "node-middleware");
 
   const nitro = (variant === "legacy"
     ? await import("nitropack")
@@ -64,8 +64,9 @@ export async function buildNitro(
   }
 
   const entryPath = resolve(serverDir, "index.mjs");
-  const { listener: serverHandler } = await import(entryPath);
-  const listener = await listen(serverHandler);
+  const entry = await import(entryPath);
+
+  const listener = await listen(variant === "legacy" ? entry.listener : entry.middleware);
 
   return {
     url: listener.url,
