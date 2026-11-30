@@ -98,7 +98,7 @@
     "h3": "catalog:",
     "mysql2": "catalog:drivers",
     "postgres": "catalog:drivers",
-    "srvx": "^0.12.5"
+    "srvx": "^1.0.8"
   },
   "peerDependenciesMeta": {
     "@cloudflare/workers-types": {
