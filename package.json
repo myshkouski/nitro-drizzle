@@ -44,7 +44,7 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "playground:legacy": "nitropack dev fixtures/blog-api-legacy",
-    "playground": "nitro dev fixtures/blog-api",
+    "playground": "nitro dev --dir fixtures/blog-api",
     "test:dev": "vitest",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
