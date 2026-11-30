@@ -7,14 +7,16 @@
   "scripts": {
     "build": "nitro build",
     "dev": "nitro dev",
-    "dev:prepare": "nitro prepare",
     "preview": "nitro preview"
   },
-  "devDependencies": {
+  "dependencies": {
     "@nitro-drizzle/fixtures-sample-data": "workspace:^",
-    "@types/node": "latest",
     "nitro": "catalog:",
     "nitro-drizzle": "workspace:^",
+    "unstorage": "^2.0.0-beta.0"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
     "typescript": "latest"
   }
 }

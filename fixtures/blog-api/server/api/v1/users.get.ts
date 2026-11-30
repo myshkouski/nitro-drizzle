@@ -1,10 +1,29 @@
 import { defineHandler } from "nitro";
-import { useDatasource } from "nitro-drizzle/runtime";
+import { useDialect } from "nitro-drizzle/runtime";
 
 export default defineHandler(async (event) => {
   await event.context.drizzle.waitReady();
 
-  const { database, schema } = await useDatasource("users");
-  const authors = await database.select().from(schema.authors).limit(10);
-  return { authors };
+  const { authors } = await useDialect("users", async ({ datasource, dialect }) => {
+    switch (dialect) {
+      case "sqlite":
+        return {
+          authors: await datasource.database.select().from(datasource.schema.authors).limit(10),
+        };
+
+      case "mysql":
+        return {
+          authors: await datasource.database.select().from(datasource.schema.authors).limit(10),
+        };
+
+      case "postgresql":
+        return {
+          authors: await datasource.database.select().from(datasource.schema.authors).limit(10),
+        };
+    }
+  });
+
+  return {
+    authors,
+  };
 });

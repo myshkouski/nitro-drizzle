@@ -1,0 +1,7 @@
+{
+  "extends": "nitro/tsconfig",
+  "compilerOptions": {
+    "composite": true
+  },
+  "include": ["./nitro.config.ts", "./node_modules/.nitro/types/nitro-drizzle/*.d.ts"]
+}

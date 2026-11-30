@@ -364,19 +364,23 @@ importers:
         version: 4.169.0(@cloudflare/workers-types@5.20261128.1)(@types/node@26.6.11)(vitest@4.1.12)
 
   fixtures/blog-api:
-    devDependencies:
+    dependencies:
       '@nitro-drizzle/fixtures-sample-data':
         specifier: workspace:^
         version: link:../sample-data
-      '@types/node':
-        specifier: latest
-        version: 26.6.11
       nitro:
         specifier: 'catalog:'
         version: 3.0.261103-rc
       nitro-drizzle:
         specifier: workspace:^
         version: link:../..
+      unstorage:
+        specifier: ^2.0.0-beta.0
+        version: 2.0.0-beta.0
+    devDependencies:
+      '@types/node':
+        specifier: latest
+        version: 26.6.11
       typescript:
         specifier: latest
         version: 7.0.2
@@ -4253,6 +4257,9 @@ packages:
       uploadthing:
         optional: true
 
+  unstorage@2.0.0-beta.0:
+    resolution: {integrity: sha512-VeTY+zQ3ozrNtIFBRQRuSwanHdpuRH+4t/ZzchZIVQO8/oKq2xl7fJ9c+z76tWJDW/BEXSEuzpHOxqoAl6B64A==}
+
   untun@0.2.2:
     resolution: {integrity: sha512-+NnOJcSiEtYsVgJmXUzQbJeRAFXJC4yPJYuh6kF9B0Rm6zunXcs/3GZOTllyocSbUDIxD6Bj7e/4ATw7sph1Sw==}
     hasBin: true
@@ -7834,6 +7841,8 @@ snapshots:
       ufo: 1.6.4
     optionalDependencies:
       db0: 0.3.4(@electric-sql/pglite@0.5.17)(better-sqlite3@12.11.1)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261128.1)(@electric-sql/pglite@0.5.17)(@types/better-sqlite3@9.6.0)(better-sqlite3@12.11.1)(mysql2@3.24.6(@types/node@26.6.11))(postgres@3.4.9))(mysql2@3.24.6(@types/node@26.6.11))
+
+  unstorage@2.0.0-beta.0: {}
 
   untun@0.2.2: {}
 
