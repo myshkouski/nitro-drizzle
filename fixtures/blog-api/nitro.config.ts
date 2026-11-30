@@ -30,13 +30,13 @@ export default defineConfig({
       content: {
         ...defaultDatasourceRuntimeOptions,
         d1: {
-          binding: "content",
+          binding: "d1_content",
         },
       },
       users: {
         ...defaultDatasourceRuntimeOptions,
         d1: {
-          binding: "users",
+          binding: "d1_users",
         },
       },
       // @ts-expect-error
@@ -78,11 +78,11 @@ export default defineConfig({
       d1_databases: [
         {
           database_name: "content",
-          binding: "content",
+          binding: "d1_content",
         },
         {
           database_name: "users",
-          binding: "users",
+          binding: "d1_users",
         },
       ],
     },
