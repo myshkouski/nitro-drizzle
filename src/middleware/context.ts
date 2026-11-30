@@ -1,7 +1,6 @@
 import { defineMiddleware } from "nitro";
 import { useNitroHooks } from "nitro/app";
 import type { Middleware } from "nitro/h3";
-import "srvx";
 
 let eventContext: DrizzleContext | undefined;
 
@@ -63,6 +62,6 @@ export interface EventContext {
   drizzle: DrizzleContext;
 }
 
-declare module "srvx" {
-  interface ServerRequestContext extends EventContext {}
+declare module "nitro/h3" {
+  interface H3EventContext extends EventContext {}
 }
