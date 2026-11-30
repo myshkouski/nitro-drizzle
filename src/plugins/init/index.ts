@@ -1,17 +1,14 @@
 import { definePlugin } from "nitro";
+import { drizzleInitHooks, type DrizzleInitHooks } from "./hooks";
 
 /**
  * Nitro plugin that triggers the 'drizzle:init' hook during server initialization.
  * Used to run migration plugins at startup.
  */
 export default definePlugin(async (nitro) => {
-  await nitro.hooks.callHook("drizzle:init");
+  await nitro.hooks.callHook(drizzleInitHooks.init);
 });
 
-export type InitHooks = {
-  "drizzle:init": () => void;
-};
-
 declare module "nitro/types" {
-  interface NitroRuntimeHooks extends InitHooks {}
+  interface NitroRuntimeHooks extends DrizzleInitHooks {}
 }

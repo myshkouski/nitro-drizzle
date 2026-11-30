@@ -30,8 +30,8 @@
     "./meta": "./dist/meta.mjs",
     "./module": "./dist/module.mjs",
     "./middleware/*": "./dist/middleware/*.mjs",
-    "./plugins/*": "./dist/plugins/*.mjs",
-    "./plugins/legacy/*": "./dist/plugins/legacy/*.mjs",
+    "./plugins/*": "./dist/plugins/*/index.mjs",
+    "./plugins/*/legacy": "./dist/plugins/*/legacy.mjs",
     "./runtime": "./dist/runtime.mjs",
     "./utils": "./dist/utils.mjs",
     "./package.json": "./package.json"

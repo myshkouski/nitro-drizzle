@@ -34,6 +34,7 @@ export function setupNitroTest(options: SetupNitroTestOptions) {
           return res.status;
         },
         {
+          timeout: 30_000,
           interval: 1_000,
         },
       )

@@ -1,5 +1,6 @@
 import { defineNitroPlugin } from "nitropack/runtime";
 import { initHooks } from "#nitro-drizzle/runtime";
+import { drizzleInitHooks, type DrizzleInitHooks } from "./hooks";
 
 /**
  * Nitro plugin that triggers the 'drizzle:init' hook during server initialization.
@@ -29,7 +30,7 @@ export default defineNitroPlugin(async (nitro) => {
     if (!initHook) {
       initHook = new Promise((resolve, reject) => {
         nitro.hooks
-          .callHook("drizzle:init")
+          .callHook(drizzleInitHooks.init)
           .then(() => {
             readyState = "done";
             resolve(readyState);
@@ -63,12 +64,8 @@ export default defineNitroPlugin(async (nitro) => {
 
 export type ReadyState = "pending" | "done" | "error";
 
-export type InitHooks = {
-  "drizzle:init": () => void;
-};
-
 declare module "nitropack/types" {
-  interface NitroRuntimeHooks extends InitHooks {}
+  interface NitroRuntimeHooks extends DrizzleInitHooks {}
 }
 
 declare module "h3" {

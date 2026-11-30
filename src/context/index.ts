@@ -306,7 +306,7 @@ class DefaultContext implements Context {
 
     let pluginIds: readonly string[] = plugins;
     if (this.#options.legacy) {
-      pluginIds = pluginIds.map((pluginName) => `legacy/${pluginName}`);
+      pluginIds = pluginIds.map((pluginName) => `${pluginName}/legacy`);
     }
     pluginIds = pluginIds.map((pluginName) => `nitro-drizzle/plugins/${pluginName}`);
 
