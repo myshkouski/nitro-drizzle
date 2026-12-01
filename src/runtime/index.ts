@@ -177,3 +177,6 @@ declare module "nitro/types" {
 export * from "./useDatasource";
 export * from "./useDialect";
 export * from "./useConfig";
+export * from "./callInitHook";
+export { drizzleInitHooks, type DrizzleInitHooks } from "./internal/hooks";
+export { useInitState, type ReadyState, type DrizzleInitState } from "./internal/state";
