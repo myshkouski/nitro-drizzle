@@ -48,6 +48,7 @@ export default defineNitroConfig({
     deployConfig: true,
     nodeCompat: true,
     wrangler: {
+      compatibility_date: "2026-11-30",
       // durable_objects: {
       //   bindings: [
       //     {
