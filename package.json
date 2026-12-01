@@ -101,8 +101,7 @@
     "drizzle-orm": "catalog:",
     "h3": "catalog:",
     "mysql2": "catalog:drivers",
-    "postgres": "catalog:drivers",
-    "srvx": "^1.0.8"
+    "postgres": "catalog:drivers"
   },
   "peerDependenciesMeta": {
     "@cloudflare/workers-types": {
