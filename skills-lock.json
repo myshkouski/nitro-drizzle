@@ -1,11 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "use-pnpm": {
       "source": "microlinkhq/skills",
       "sourceType": "github",
       "skillPath": "use-pnpm/SKILL.md",
-      "computedHash": "e5542a46888b9949ac4b5fbfc33748a97416de285c0f41b18de2ee451cfb52ed"
+      "computedHash": "af8012af2ffd4e965d3750962259fbc7e43671cbba24918184ec80499f5b5bdf",
+      "commit": "90043d60c1100b0be35d4423cb7ab242ce950f7e"
     }
   }
 }
