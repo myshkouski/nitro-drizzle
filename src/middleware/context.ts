@@ -1,67 +1,28 @@
 import { defineMiddleware } from "nitro";
-import { useNitroHooks } from "nitro/app";
+import { useInitState, type DrizzleInitHooks, type DrizzleInitState } from "nitro-drizzle/runtime";
 import type { Middleware } from "nitro/h3";
-
-let eventContext: DrizzleContext | undefined;
 
 /**
  * Nitro middleware that initializes the Drizzle context on each request.
  * Sets up the `drizzle` property on the event context with readiness state and wait capability.
  */
 const middleware: Middleware = defineMiddleware((event): void => {
-  if (!eventContext) {
-    const hooks = useNitroHooks();
-
-    let readyState: ReadyState = "pending";
-    let initHook: Promise<void>;
-
-    initHook = Promise.resolve(hooks.callHook("drizzle:init"))
-      .then(() => {
-        readyState = "done";
-      })
-      .catch((err) => {
-        readyState = "error";
-        throw err;
-      });
-
-    eventContext = {
-      get readyState() {
-        return readyState;
-      },
-      waitReady: async () => {
-        await initHook;
-      },
-    };
-  }
-
-  event.context.drizzle = eventContext;
+  const state = useInitState();
+  event.context.drizzle = state;
+  event.waitUntil(state.waitReady());
 });
 
 export default middleware;
 
-/** The readiness state of the Drizzle initialization. */
-export type ReadyState = "pending" | "done" | "error";
-
-/** Hooks for Drizzle initialization. */
-export type InitHooks = {
-  "drizzle:init": () => void;
-};
-
 declare module "nitro/types" {
-  interface NitroRuntimeHooks extends InitHooks {}
-}
-
-/** Context provided by the Drizzle middleware on the event context. */
-export interface DrizzleContext {
-  readonly readyState: ReadyState;
-  readonly waitReady: () => Promise<void>;
+  interface NitroRuntimeHooks extends DrizzleInitHooks {}
 }
 
 /** Event context extension for Drizzle. */
-export interface EventContext {
-  drizzle: DrizzleContext;
+export interface DrizzleEventContext {
+  drizzle: DrizzleInitState;
 }
 
 declare module "nitro/h3" {
-  interface H3EventContext extends EventContext {}
+  interface H3EventContext extends DrizzleEventContext {}
 }
