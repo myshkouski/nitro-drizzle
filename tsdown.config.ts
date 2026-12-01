@@ -24,7 +24,9 @@ export default defineConfig({
   deps: {
     neverBundle: [/^(virtual:|#)?nitro-drizzle\//],
   },
-  dts: true,
+  dts: {
+    typecheck: true,
+  },
   unbundle: true,
   unused: true,
   publint: true,
