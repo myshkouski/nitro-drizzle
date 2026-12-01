@@ -13,7 +13,8 @@
     "url": "git+https://github.com/myshkouski/nitro-drizzle.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "type": "module",
   "imports": {
