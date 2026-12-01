@@ -11,6 +11,7 @@ allowBuilds:
   esbuild: false
   lefthook: true
   protobufjs: false
+  skills: true
   ssh2: false
   workerd: false
 

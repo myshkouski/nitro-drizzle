@@ -42,6 +42,7 @@
   },
   "scripts": {
     "prepack": "tsdown",
+    "postinstall": "skills install --frozen-lockfile",
     "build:dev": "tsdown --watch",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
