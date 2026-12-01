@@ -4,7 +4,7 @@ import type { NitroAppPlugin } from "nitro/types";
 import { MIGRATE_ON_INIT } from "#nitro-drizzle/migrations";
 import { migrate } from "nitro-drizzle/migrations";
 import { drizzleMigrationHooks, type DrizzleMigrationHooks } from "./hooks";
-import { drizzleInitHooks } from "../init/hooks";
+import { drizzleInitHooks } from "nitro-drizzle/runtime";
 
 /**
  * Nitro plugin that runs migrations on initialization.

@@ -1,14 +1,13 @@
 import { defineNitroPlugin } from "nitropack/runtime";
-import type { ReadyState } from "./types";
-import { callInitHook } from "./internal/init";
-import type { DrizzleInitHooks } from "./hooks";
+import { callInitHook } from "../../runtime/callInitHook";
+import { useInitState, type DrizzleInitHooks, type DrizzleInitState } from "nitro-drizzle/runtime";
 
 /**
  * Nitro plugin that triggers the 'drizzle:init' hook during server initialization.
  * Used to run migration plugins at startup.
  */
-export default defineNitroPlugin(async (nitro) => {
-  const { readyState, waitReady } = callInitHook({
+export default defineNitroPlugin((nitro) => {
+  callInitHook({
     callHook: async (name) => {
       await nitro.hooks.callHookParallel(name);
     },
@@ -19,14 +18,9 @@ export default defineNitroPlugin(async (nitro) => {
 
   // TODO: should be replaced with middleware
   nitro.hooks.hook("request", (event) => {
-    event.context.drizzle = {
-      get readyState() {
-        return readyState();
-      },
-      waitReady,
-    };
-
-    event.waitUntil(waitReady());
+    const state = useInitState();
+    event.context.drizzle = state;
+    event.waitUntil(state.waitReady());
   });
 });
 
@@ -36,9 +30,6 @@ declare module "nitropack/types" {
 
 declare module "h3" {
   interface H3EventContext {
-    drizzle: {
-      readonly readyState: ReadyState;
-      readonly waitReady: () => Promise<void>;
-    };
+    drizzle: DrizzleInitState;
   }
 }
