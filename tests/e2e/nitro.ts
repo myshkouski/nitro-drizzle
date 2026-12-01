@@ -53,7 +53,10 @@ export async function buildNitro(
 
   if (preset.startsWith("cloudflare")) {
     const configPath = resolve(serverDir, "wrangler.json");
-    const harness = createTestHarness({ workers: [{ configPath }] });
+    const harness = createTestHarness({
+      root: rootDir,
+      workers: [{ configPath }],
+    });
     const listener = await harness.listen();
     return {
       url: listener.url,
