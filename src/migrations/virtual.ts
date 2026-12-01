@@ -1,4 +1,4 @@
-import type { DatasourceRegistry } from "#nitro-drizzle/runtime";
+import type { DatasourceRegistry } from "nitro-drizzle/runtime";
 import type { MigrationConfig } from "./migrate";
 
 export declare const MIGRATIONS_STORAGE_BASE: string;

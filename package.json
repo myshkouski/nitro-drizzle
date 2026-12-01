@@ -16,6 +16,10 @@
     "dist"
   ],
   "type": "module",
+  "imports": {
+    "#nitro-drizzle/runtime": "./src/runtime/virtual.ts",
+    "#nitro-drizzle/migrations": "./src/migrations/virtual.ts"
+  },
   "exports": {
     ".": "./dist/index.mjs",
     "./shared": "./dist/shared.mjs",

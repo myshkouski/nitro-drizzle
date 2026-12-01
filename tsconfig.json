@@ -16,10 +16,9 @@
     "isolatedDeclarations": false,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
+    "resolvePackageJsonImports": true,
     "paths": {
-      "nitro-drizzle/*": ["./src/*"],
-      "#nitro-drizzle/runtime": ["./src/runtime/virtual.d.ts"],
-      "#nitro-drizzle/migrations": ["./src/migrations/virtual.d.ts"]
+      "nitro-drizzle/*": ["./src/*"]
     }
   },
   "include": ["./src/**/*", "./tests/**/*"]
