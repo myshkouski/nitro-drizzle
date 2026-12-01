@@ -1,3 +1,68 @@
+## v0.3.1
+
+[compare changes](https://github.com/myshkouski/nitro-drizzle/compare/v0.3.0...v0.3.1)
+
+### 🚀 Enhancements
+
+- **blog-api:** Add meta endpoint for datasource introspection ([6d308a2](https://github.com/myshkouski/nitro-drizzle/commit/6d308a2))
+- **blog-api:** Add cloudflare deploy config with d1 bindings ([5a543fe](https://github.com/myshkouski/nitro-drizzle/commit/5a543fe))
+- **e2e:** Convert test cases to generic factory function ([a35efb0](https://github.com/myshkouski/nitro-drizzle/commit/a35efb0))
+- **tests:** Add driver filtering to e2e test cases ([8e9f166](https://github.com/myshkouski/nitro-drizzle/commit/8e9f166))
+- **init:** Introduce drizzle initialization flow ([6128d69](https://github.com/myshkouski/nitro-drizzle/commit/6128d69))
+- **hooks:** Add drizzle initialization hook and state management ([b6da24a](https://github.com/myshkouski/nitro-drizzle/commit/b6da24a))
+- Configure package.json imports for virtual module resolution ([f06236e](https://github.com/myshkouski/nitro-drizzle/commit/f06236e))
+
+### 🩹 Fixes
+
+- **blog-api:** Rename d1 bindings to d1_content and d1_users ([ae2f73c](https://github.com/myshkouski/nitro-drizzle/commit/ae2f73c))
+- **api:** Always return 200 from health endpoint ([1fdfc8c](https://github.com/myshkouski/nitro-drizzle/commit/1fdfc8c))
+- **api:** Replace manual status check with noContent handler ([5ebbb87](https://github.com/myshkouski/nitro-drizzle/commit/5ebbb87))
+- **catalog:** Remove srvx dependency from package.json ([1e9067c](https://github.com/myshkouski/nitro-drizzle/commit/1e9067c))
+
+### 💅 Refactors
+
+- **playground:** Switch playground to fixture-based blog-api and add legacy variant ([76c3039](https://github.com/myshkouski/nitro-drizzle/commit/76c3039))
+- **types:** Replace srvx module declaration with nitro/h3 ([f5432cb](https://github.com/myshkouski/nitro-drizzle/commit/f5432cb))
+- **types:** Restructure type system with NitroTsConfig and rename declarations to types ([50189a4](https://github.com/myshkouski/nitro-drizzle/commit/50189a4))
+- **e2e:** Extract test case definitions to separate module ([e63cf03](https://github.com/myshkouski/nitro-drizzle/commit/e63cf03))
+- **e2e:** Consolidate nitro e2e test setup into shared helper ([2ee3d06](https://github.com/myshkouski/nitro-drizzle/commit/2ee3d06))
+- **e2e:** Use middleware preset and handler for non-legacy variants ([3c963a3](https://github.com/myshkouski/nitro-drizzle/commit/3c963a3))
+- **blog-api-legacy:** Align d1 binding names with d1_ prefix convention ([6f9f983](https://github.com/myshkouski/nitro-drizzle/commit/6f9f983))
+- **plugins:** Restructure plugin files into subdirectories ([933d114](https://github.com/myshkouski/nitro-drizzle/commit/933d114))
+- **types:** Extract InitHookName alias and dedupe entries ([b6b3abc](https://github.com/myshkouski/nitro-drizzle/commit/b6b3abc))
+- **init:** Replace deprecated drizzle init hooks with unified callInitHook utility ([3dc87b9](https://github.com/myshkouski/nitro-drizzle/commit/3dc87b9))
+- **middleware:** Replace manual initialization with useInitState utility ([0be2651](https://github.com/myshkouski/nitro-drizzle/commit/0be2651))
+
+### 📦 Build
+
+- **deps:** Bump db0 to v0.4.2 ([3609e6c](https://github.com/myshkouski/nitro-drizzle/commit/3609e6c))
+- **deps:** Bump srvx to v1.0.8 ([42a415a](https://github.com/myshkouski/nitro-drizzle/commit/42a415a))
+- **deps:** Bump oxfmt to v0.81.0 ([5c5e69c](https://github.com/myshkouski/nitro-drizzle/commit/5c5e69c))
+
+### 🏡 Chore
+
+- **build:** Rename build script to prepack and update ci workflow ([84e3595](https://github.com/myshkouski/nitro-drizzle/commit/84e3595))
+- **scripts:** Add lint:fix script for oxlint ([64b055e](https://github.com/myshkouski/nitro-drizzle/commit/64b055e))
+- **scripts:** Adjust playground command to use --dir flag ([9a936e9](https://github.com/myshkouski/nitro-drizzle/commit/9a936e9))
+- **playground:** Refactor blog-api playground ([61f8d11](https://github.com/myshkouski/nitro-drizzle/commit/61f8d11))
+- **blog-api:** Add .data and .wrangler to gitignore ([9516165](https://github.com/myshkouski/nitro-drizzle/commit/9516165))
+- **vitest:** Upgrade test tooling to vitest v5.1.2 ([6615b36](https://github.com/myshkouski/nitro-drizzle/commit/6615b36))
+- **drivers:** Remove db0 driver ([6e96595](https://github.com/myshkouski/nitro-drizzle/commit/6e96595))
+- **config:** Enable typecheck in dts ([83cc132](https://github.com/myshkouski/nitro-drizzle/commit/83cc132))
+- **config:** Add compatibility date for wrangler ([ef7b913](https://github.com/myshkouski/nitro-drizzle/commit/ef7b913))
+
+### ✅ Tests
+
+- **e2e:** Configure poll timeout and interval in health check ([a681d05](https://github.com/myshkouski/nitro-drizzle/commit/a681d05))
+- **e2e:** Refactor test infrastructure and add nitro suite ([33233ab](https://github.com/myshkouski/nitro-drizzle/commit/33233ab))
+- **e2e:** Move poll timeout to test descriptor options ([26829bf](https://github.com/myshkouski/nitro-drizzle/commit/26829bf))
+- **e2e:** Add root dir to test harness ([af37ea0](https://github.com/myshkouski/nitro-drizzle/commit/af37ea0))
+- **e2e:** Adjust health poll options and timeout for meta test ([b3f072d](https://github.com/myshkouski/nitro-drizzle/commit/b3f072d))
+
+### ❤️ Contributors
+
+- Alexei Myshkouski ([@myshkouski](https://github.com/myshkouski))
+
 ## v0.3.0
 
 [compare changes](https://github.com/myshkouski/nitro-drizzle/compare/v0.3.0-beta.6...v0.3.0)
