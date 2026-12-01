@@ -25,23 +25,17 @@ export function setupNitroTest(options: SetupNitroTestOptions) {
     await listener?.close();
   });
 
-  it("should be healthy", { timeout: 30_000 }, async () => {
+  it("should be healthy", async () => {
     const url = new URL("/api/v1/health", listener.url);
     await expect
-      .poll(
-        async () => {
-          const res = await fetch(url);
-          return res.status;
-        },
-        {
-          timeout: 30_000,
-          interval: 1_000,
-        },
-      )
+      .poll(async () => {
+        const res = await fetch(url);
+        return res.status;
+      })
       .toBe(200);
   });
 
-  it("should use configured drivers", async () => {
+  it("should use configured drivers", { timeout: 30_000 }, async () => {
     const url = new URL("/api/v1/meta", listener.url);
     const res = await fetch(url);
     expect(res.status).toBe(200);
