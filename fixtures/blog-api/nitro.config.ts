@@ -13,7 +13,7 @@ const defaultDatasourceRuntimeOptions = {
     url: ":memory:",
   },
   mysql: {
-    url: "",
+    uri: "",
   },
 } as const;
 

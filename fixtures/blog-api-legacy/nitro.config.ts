@@ -7,7 +7,7 @@ export default defineNitroConfig({
       content: {
         driver: "",
         mysql: {
-          url: "",
+          uri: "",
         },
         postgresql: {
           url: "",
@@ -25,7 +25,7 @@ export default defineNitroConfig({
       users: {
         driver: "",
         mysql: {
-          url: "",
+          uri: "",
         },
         postgresql: {
           url: "",

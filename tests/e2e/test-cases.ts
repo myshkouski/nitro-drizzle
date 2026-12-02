@@ -97,7 +97,8 @@ export function useTestCases<TNitroRuntime extends NitroRuntime>(options?: {
         const container = await new MySqlContainer("mysql:9").start();
         await waitForTcp(container.getHost(), container.getPort());
         const config: ConfigOf<typeof import("nitro-drizzle/drivers/mysql").default> = {
-          url: container.getConnectionUri(),
+          uri: container.getConnectionUri(),
+          allowPublicKeyRetrieval: true,
         };
         return { container, config };
       },
