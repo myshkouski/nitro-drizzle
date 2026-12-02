@@ -66,4 +66,4 @@ overrides:
 
 permissions:
   tsdown:
-    skills: false
+    skills: true
