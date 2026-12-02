@@ -1,3 +1,31 @@
+## v0.3.2
+
+[compare changes](https://github.com/myshkouski/nitro-drizzle/compare/v0.3.1...v0.3.2)
+
+### 🚀 Enhancements
+
+- **skills:** Add four new skill lockfile entries ([af989bf](https://github.com/myshkouski/nitro-drizzle/commit/af989bf))
+
+### 💅 Refactors
+
+- **mysql:** Restructure connection configuration to support uri ([6cc35c3](https://github.com/myshkouski/nitro-drizzle/commit/6cc35c3))
+
+### 📖 Documentation
+
+- **nitro-drizzle:** Add skill documentation ([2169102](https://github.com/myshkouski/nitro-drizzle/commit/2169102))
+- **agents:** Add AGENTS.md file with AI agent guidance ([efa1e4a](https://github.com/myshkouski/nitro-drizzle/commit/efa1e4a))
+- **nitro-drizzle:** Format table in SKILL.md and add final newline ([6f9c9f4](https://github.com/myshkouski/nitro-drizzle/commit/6f9c9f4))
+
+### 🏡 Chore
+
+- **config:** Add tsdown permissions config ([1b95cb6](https://github.com/myshkouski/nitro-drizzle/commit/1b95cb6))
+- **skills:** Add new skill entries to lockfile ([a79e308](https://github.com/myshkouski/nitro-drizzle/commit/a79e308))
+- **workspace:** Enable tsdown skills ([bd68997](https://github.com/myshkouski/nitro-drizzle/commit/bd68997))
+
+### ❤️ Contributors
+
+- Alexei Myshkouski ([@myshkouski](https://github.com/myshkouski))
+
 ## v0.3.1
 
 [compare changes](https://github.com/myshkouski/nitro-drizzle/compare/v0.3.0...v0.3.1)
