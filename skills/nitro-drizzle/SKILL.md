@@ -45,12 +45,12 @@ Prefer object syntax (`{ sqlite: true, d1: false }`) to enable/disable drivers. 
 
 ### Module options
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `baseDir` | `string` | `"./drizzle"` | Directory to search for datasources |
-| `configPattern` | `ConfigPattern` | `["drizzle.config.{js,ts}", "drizzle-*.config.{js,ts}"]` | Patterns to match Drizzle configs |
-| `datasources` | `DatasourceOptions` | `{}` | Per-datasource driver config |
-| `migrations` | `false \| Partial<MigrationOptions>` | `{ storageBase: "drizzle:migrations", migrateOnInit: false }` | Migration storage config |
+| Option          | Type                                 | Default                                                       | Description                         |
+| --------------- | ------------------------------------ | ------------------------------------------------------------- | ----------------------------------- |
+| `baseDir`       | `string`                             | `"./drizzle"`                                                 | Directory to search for datasources |
+| `configPattern` | `ConfigPattern`                      | `["drizzle.config.{js,ts}", "drizzle-*.config.{js,ts}"]`      | Patterns to match Drizzle configs   |
+| `datasources`   | `DatasourceOptions`                  | `{}`                                                          | Per-datasource driver config        |
+| `migrations`    | `false \| Partial<MigrationOptions>` | `{ storageBase: "drizzle:migrations", migrateOnInit: false }` | Migration storage config            |
 
 ## Define Drizzle config and schema
 
