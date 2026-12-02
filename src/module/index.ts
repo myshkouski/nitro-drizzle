@@ -113,14 +113,14 @@ const module: LegacyNitroModule & NitroModule = {
 
     const baseDir = resolve(serverDir, resolveAlias(moduleConfig.baseDir, nitro.options.alias));
 
-    if (!isLegacy(nitro)) {
-      nitro.options.handlers ||= [];
-      nitro.options.handlers.push({
-        route: "/**",
-        handler: resolver.resolve("nitro-drizzle/middleware/context"),
-        middleware: true,
-      });
-    }
+    // TODO: middleware registration should be moved to context.
+    nitro.options.handlers.push({
+      route: "",
+      handler: resolver.resolve(
+        "nitro-drizzle/middleware/context" + (isLegacy(nitro) ? "/legacy" : ""),
+      ),
+      middleware: true,
+    });
 
     const contextOptions: ContextOptions = {
       legacy: isLegacy(nitro),

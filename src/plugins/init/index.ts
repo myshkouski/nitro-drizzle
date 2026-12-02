@@ -1,5 +1,5 @@
 import { definePlugin } from "nitro";
-import { callInitHook } from "nitro-drizzle/runtime";
+import { callInitHook, type DrizzleInitHooks } from "nitro-drizzle/runtime";
 
 /**
  * Nitro plugin that triggers the 'drizzle:init' hook during server initialization.
@@ -15,3 +15,7 @@ export default definePlugin(async (nitro) => {
     },
   });
 });
+
+declare module "nitro/types" {
+  interface NitroRuntimeHooks extends DrizzleInitHooks {}
+}

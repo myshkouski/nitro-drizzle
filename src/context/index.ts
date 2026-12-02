@@ -328,9 +328,13 @@ class DefaultContext implements Context {
         return { types: pluginId };
       }),
     ]);
-    if (!this.#options.legacy) {
-      references.add({ types: "nitro-drizzle/middleware/context" });
+    let middlewares = ["context"];
+    if (this.#options.legacy) {
+      middlewares = middlewares.map((middleware) => `${middleware}/legacy`);
     }
+    middlewares.forEach((middleware) => {
+      references.add({ types: `nitro-drizzle/middleware/${middleware}` });
+    });
     const content = [
       ...[...references.values()].map((reference) => genReference(reference)),
       runtimeDeclarations(datasources),

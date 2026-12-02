@@ -17,7 +17,7 @@ export default defineConfig({
     {
       "drivers/*": ["./src/drivers/*"],
       "dialects/*": ["./src/dialects/*"],
-      "middleware/*": ["./src/middleware/*"],
+      "middleware/*": ["./src/middleware/*/index.ts", "./src/middleware/*/legacy.ts"],
       "plugins/*": ["./src/plugins/*/index.ts", "./src/plugins/*/legacy.ts"],
     },
   ],
