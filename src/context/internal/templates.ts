@@ -134,11 +134,6 @@ export function sharedTypeDeclarations(
   };
 }
 
-/** @deprecated */
-export function runtimeDeclarations(_datasources: readonly DatasourceInfo[]) {
-  return "";
-}
-
 export function moduleTypeDeclarations(
   _datasources: readonly DatasourceInfo[],
 ): VirtualModules<`${string}.d.ts`> {

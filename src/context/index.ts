@@ -10,7 +10,6 @@ import { resolveFiles } from "./internal/fs";
 import {
   dialectDeclarations,
   moduleTypeDeclarations,
-  runtimeDeclarations,
   sharedTypeDeclarations,
 } from "./internal/templates";
 import { transformDrizzleConfig } from "./internal/config";
@@ -60,7 +59,7 @@ class DefaultContext implements Context {
         this.virtualModules(datasources),
         this.virtualTypeDeclarations(datasources),
         this.moduleTypeDeclarations(datasources),
-        this.runtimeTypeDeclarations(datasources),
+        this.runtimeTypeDeclarations(),
       ]);
 
     await this.#options.virtualModules(virtualModules);
@@ -319,9 +318,7 @@ class DefaultContext implements Context {
     return moduleTypeDeclarations(datasources);
   }
 
-  private async runtimeTypeDeclarations(
-    datasources: readonly DatasourceInfo[],
-  ): Promise<VirtualModules<`${string}.d.ts`>> {
+  private async runtimeTypeDeclarations(): Promise<VirtualModules<`${string}.d.ts`>> {
     const references = new Set([
       { types: "nitro-drizzle/runtime" },
       ...this.enabledPlugins().map((pluginId) => {
@@ -337,7 +334,6 @@ class DefaultContext implements Context {
     });
     const content = [
       ...[...references.values()].map((reference) => genReference(reference)),
-      runtimeDeclarations(datasources),
       /* ts */ `export {};`,
     ].join("\n");
     return {
