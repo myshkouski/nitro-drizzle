@@ -23,7 +23,7 @@ catalogs:
     nitro: ^3.0.261103-rc
     nitropack: ^2.14.0
     tsdown: ^0.23.7
-    wrangler: ^4.170.0
+    wrangler: ^4.173.1
   drivers:
     "@cloudflare/workers-types": ^5.20260826.1
     "@electric-sql/pglite": ^0.5.8
@@ -63,6 +63,7 @@ overrides:
   esbuild@<=0.24.2: ^0.25.0
   glob@>=9.0.0 <=14.0.1: ^14.0.2
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  tar@<8.0.2: ^8.0.2
 
 permissions:
   tsdown:
