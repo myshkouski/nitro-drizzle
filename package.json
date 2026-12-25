@@ -70,7 +70,7 @@
     "nitropack": "catalog:",
     "ohash": "^2.0.12",
     "pathe": "^2.0.3",
-    "rollup": "^4.70.2",
+    "rollup": "^4.71.1",
     "strip-indent": "^4.1.1",
     "tinyglobby": "^0.2.17",
     "unstorage": "^1.17.6"
@@ -83,16 +83,16 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "changelogen": "^0.6.2",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "listhen": "^1.10.1",
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "publint": "^0.3.25",
-    "skills": "^1.10.1",
+    "skills": "^1.12.2",
     "testcontainers": "catalog:testcontainers",
-    "tsdown": "^0.23.10",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.12",
+    "typescript": "^7.1.2",
     "unplugin-unused": "^0.6.0",
     "vitest": "^5.1.2",
     "wrangler": "catalog:"
@@ -124,5 +124,5 @@
       "optional": true
     }
   },
-  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }
